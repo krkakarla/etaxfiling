@@ -163,3 +163,4 @@
     .hs { padding: 1.4rem 1.3rem; }
     .slide-brokers { grid-template-columns: 1fr; }
 }
+.slide-brokers.one { grid-template-columns: 1fr; }
