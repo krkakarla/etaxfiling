@@ -1,0 +1,9 @@
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Backups
+*.bak
+*~
