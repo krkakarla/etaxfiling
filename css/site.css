@@ -199,3 +199,29 @@ body {
 .tax-proj h2 { margin-top: 0; }
 .tax-proj label { display: block; margin-top: .6rem; font-weight: 500; }
 .tax-proj input[type=number] { width: 100%; max-width: 22rem; }
+
+/* Rewritten article pages */
+.article h2 { font-size: 1.5rem; font-weight: 800; color: var(--brand-navy); margin: 0 0 1rem; letter-spacing: -.01em; }
+.article p, .article li { color: #3a4356; line-height: 1.7; }
+.article ul { padding-left: 1.2rem; }
+.article li { margin-bottom: .4rem; }
+.art-sec { padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.toc { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 1.5rem; }
+.toc span { font-size: .8rem; font-weight: 700; color: var(--muted); margin-right: .25rem; }
+.toc a { font-size: .88rem; font-weight: 600; color: var(--brand-teal-dark); background: rgba(19, 153, 138, .08); border-radius: 999px; padding: .35rem .8rem; text-decoration: none; }
+.toc a:hover { background: rgba(19, 153, 138, .16); }
+.table.data { font-size: .95rem; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; margin-bottom: 1rem; }
+.table.data th { background: var(--brand-navy); color: #fff; font-weight: 600; border: 0; padding: .75rem 1rem; vertical-align: top; }
+.table.data td { border-color: var(--line); padding: .7rem 1rem; vertical-align: top; color: var(--ink); }
+.table.data tbody tr:nth-child(even) td { background: var(--bg-soft); }
+.tip { background: #eef8f6; border-left: 4px solid var(--brand-teal); border-radius: .6rem; padding: .9rem 1.1rem; margin: 1rem 0 0; color: var(--ink); }
+.note { background: var(--bg-soft); border-radius: .6rem; padding: .8rem 1rem; font-size: .9rem; margin-top: 1rem; }
+.article .point p { margin: 0; }
+.fig img { max-width: 100%; border: 1px solid var(--line); border-radius: .75rem; margin-top: 1rem; }
+.disclaimer { font-size: .85rem; color: var(--muted) !important; border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 1rem; }
+.article .calc { margin-bottom: 2rem; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding: .2rem 0 .9rem 3rem; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--brand-purple); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.listing .price { display: inline-block; background: rgba(19, 153, 138, .1); color: var(--brand-teal-dark); font-weight: 700; border-radius: 999px; padding: .3rem .8rem; margin-bottom: .7rem; font-size: .9rem; }
+.listing p { margin-bottom: .4rem !important; }
