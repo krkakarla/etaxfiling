@@ -14,7 +14,7 @@ function Homeloan() {
     var partnerContactNumber = document.getElementById("partnerContactNumber").value
 
 
-    var whatsappur = "https://wa.me/919849811706?text="
+    var whatsappur = "https://wa.me/919182915405?text="
         + "Name Of Customer: " + name + "%0a"
         + "Mobile Number: " + mobile + "%0a"
         + "Profession: " + profession + "%0a"
