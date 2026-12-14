@@ -162,3 +162,17 @@ td {
     bottom: 25px;
 
 }
+/* Keep form boxes usable on phones */
+.inputbox input,
+.inputbox select,
+.inputbox textarea {
+    max-width: 100%;
+}
+
+@media (max-width: 576px) {
+    .inputbox {
+        padding: 16px;
+        margin: 10px;
+        border-width: 8px;
+    }
+}
