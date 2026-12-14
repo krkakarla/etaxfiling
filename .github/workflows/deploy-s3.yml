@@ -1,0 +1,74 @@
+name: Deploy site to S3
+
+# Uploads the static site to an S3 bucket on every push to Dev,
+# or on demand from the Actions tab ("Run workflow").
+#
+# Setup (one time) is described in docs/DEPLOY.md. In short, set in
+# Settings > Secrets and variables > Actions:
+#   Secret   AWS_ROLE_ARN                IAM role GitHub may assume (OIDC)
+#   Variable S3_BUCKET                   bucket name, e.g. etaxfiling.co.in
+#   Variable AWS_REGION                  optional, defaults to ap-south-1
+#   Variable CLOUDFRONT_DISTRIBUTION_ID  optional, invalidates the CDN cache
+#   Variable S3_SYNC_DELETE              optional, "true" removes files from the
+#                                        bucket that are no longer in the repo
+
+on:
+  push:
+    branches: [Dev]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # needed to get AWS credentials via OIDC
+  contents: read
+
+concurrency:
+  group: deploy-s3
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      AWS_REGION: ${{ vars.AWS_REGION || 'ap-south-1' }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+      SYNC_DELETE: ${{ vars.S3_SYNC_DELETE }}
+    steps:
+      - name: Check configuration
+        run: |
+          if [ -z "$S3_BUCKET" ]; then
+            echo "::error::Repository variable S3_BUCKET is not set. See docs/DEPLOY.md."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync site to S3
+        run: |
+          DELETE_FLAG=""
+          if [ "$SYNC_DELETE" = "true" ]; then DELETE_FLAG="--delete"; fi
+          aws s3 sync . "s3://$S3_BUCKET" $DELETE_FLAG \
+            --exclude ".git/*" \
+            --exclude ".github/*" \
+            --exclude ".gitignore" \
+            --exclude ".idea/*" \
+            --exclude ".vscode/*" \
+            --exclude "docs/*" \
+            --exclude "tests/*" \
+            --exclude "*.md" \
+            --exclude "*.bak" \
+            --exclude "*.patch" \
+            --exclude ".DS_Store"
+
+      - name: Invalidate CloudFront cache
+        if: env.CLOUDFRONT_DISTRIBUTION_ID != ''
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
+            --paths "/*"
