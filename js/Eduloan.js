@@ -8,7 +8,7 @@ function Eduloan() {
     var Studycountry = document.getElementById("Studycountry").value
     var LoanType = document.getElementById("Loantype").value
     var loanAmount = document.getElementById("Loanamountrequired").value
-    var loanLocation = document.getElementById("loanLocation").value
+    var loanLocation = document.getElementById("ClientLocation").value
     var ICICIBankAccountNumber = document.getElementById("ICICIbankaccountnumber").value
     var ParentName = document.getElementById("PName").value
     var ParentAnnualIncome = document.getElementById("pannualincome").value
