@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>Allowance</title>
+    <title>Salary Allowances, HRA &amp; Tax Projector | eTaxFiling</title>
+    <meta name="description" content="Understand tax-exempt salary allowances and HRA, and compare your income tax under the old and new regimes with our free tax projector.">
+    <link rel="canonical" href="https://etaxfiling.co.in/Allowance.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="eTaxFiling">
+    <meta property="og:title" content="Salary Allowances, HRA &amp; Tax Projector | eTaxFiling">
+    <meta property="og:description" content="Understand tax-exempt salary allowances and HRA, and compare your income tax under the old and new regimes with our free tax projector.">
+    <meta property="og:url" content="https://etaxfiling.co.in/Allowance.html">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
@@ -282,7 +289,7 @@
                     allowances-
                 </p>
 
-                <table class="table table-bordered border= 1" cellspacing="0">
+                <div class="table-responsive"><table class="table table-bordered border= 1" cellspacing="0">
                     <tr>
                         <th scope="col">Name of allowance</th>
                         <th scope="col">Nature of allowance</th>
@@ -331,7 +338,7 @@
                             uniform
                             for wear during the performance of duties of any an office. </th>
                     </tr>
-                </table>
+                </table></div>
             </div>
             <div class="tab-pane fade" id="nav-adding7" role="tabpanel" aria-labelledby="nav-adding-tab7" tabindex="0">
                 <p>14(ii)</p>
@@ -346,7 +353,7 @@
                     in
                     these cases,the amount of Actual
                     expenditure is not taken into consideration-</p>
-                <table class="table table-bordered border= 1" cellspacing="0">
+                <div class="table-responsive"><table class="table table-bordered border= 1" cellspacing="0">
                     <tr>
                         <th scope="col">Name of allowance</th>
                         <th scope="col">Nature of allowance</th>
@@ -471,14 +478,14 @@
                             in Andaman and Nicobar Lakshaweep ground of Island.</th>
                         <th>It is exempt up to Rs.3,250 per month.</th>
                     </tr>
-                </table>
+                </table></div>
             </div>
             <div class="tab-pane fade" id="nav-adding10" role="tabpanel" aria-labelledby="nav-adding-tab10"
                 tabindex="0">
                 <P>HRA Allowance </P>
                 <p><b>50.2 House rent allowances [sec. 10(13A) and rule 2A]-</b>Exemption in respect of house rent
                     allowance is regulated by rule 2A.It is based upon the following-</p>
-                <table class="table table-bordered border= 1" cellspacing="0">
+                <div class="table-responsive"><table class="table table-bordered border= 1" cellspacing="0">
                     <tr>
                         <th scope="row">1</th>
                         <th>An amount equal to 50 pre cent of salary, where residential house is situred at Bombay,
@@ -500,7 +507,7 @@
                         <th scope="row">3</th>
                         <th>The excess of rent paid over 10 per cent of salary.</th>
                     </tr>
-                </table>
+                </table></div>
                 <li>.Amount exempt from tax- The least of the above three is exempt from tax.</li>
                 <p> <b>50.2.1 MEANING OF SALARY-</b>"Salary" for the aforesaid purpose means basic salary and
                     includes
@@ -628,35 +635,37 @@
                 </div>------->
                 <!-------Tax Projection Details -->
                 <div class="inputbox">
-                    <h1>Tax Projection Tab</h1>
-                    <Form onsubmit="TAXPRJ()">
-                        <label for="FirstName" class="form-label">First name :</label>
-                        <input type="text" name="FirstName" id="FirstName" required><br>
-                        <label for="LastName" class="form-label">Last name : </label>
-                        <input type="text" name="LastName" id="LastName" required><br>
-                        <label for="basicsalarysec" class="form-label">Gross Salary Including HRA :</label>
-                        <input type="number" name="basicsalarysec" id="basicsalarysec" required><br>
-                        <label for="HRAAllowancesec" class="form-label">HRA Exemption :</label>
-                        <Input Type="number" name="HRAAllowancesec" required id="HRAAllowancesec"><br>
-                        <label for="80CDeduction" class="form-label">80C Deduction Amount :</label>
-                        <Input Type="number" name="80CDeduction" required id="80CDeduction"><br>
-                        <label for="80CCDDeduction" class="form-label">Max 50K: 80CCD 1B Deduction Amount :</label>
-                        <Input Type="number" name="80CCDDeduction" required id="80CCDDeduction"><br>
-                        <label for="80CCD2Deduction" class="form-label">80CCD2 Deduction Amount :</label>
-                        <Input Type="number" name="80CCD2Deduction" required id="80CCD2Deduction"><br>
-                        <label for="80DDeduction" class="form-label">80D Deduction Amount :</label>
-                        <Input Type="number" name="80DDeduction" required id="80DDeduction"><br>
-                        <label for="80EEADeduction" class="form-label">80EEA Deduction Amount :</label>
-                        <Input Type="number" name="80EEADeduction" required id="80EEADeduction"><br>
-                        <label for="Homeloaninterest" class="form-label">Max 1.50L Or less Home Loan Interest
-                            :</label>
-                        <Input Type="number" name="Homeloaninterest" required id="Homeloaninterest"><br>
+                    <h1>Tax Projection</h1>
+                    <form id="taxProjectorForm" onsubmit="TAXCAL(); return false;">
+                        <p class="small text-muted">Compare your tax under the old and new regimes (FY 2025-26 and FY 2026-27).
+                            Leave a field blank if it does not apply.</p>
+                        <label for="taxAgeGroup" class="form-label">Your age :</label>
+                        <select id="taxAgeGroup" name="taxAgeGroup" class="form-select mb-3">
+                            <option value="below60">Below 60</option>
+                            <option value="senior">60 to 79</option>
+                            <option value="super">80 and above</option>
+                        </select>
+                        <label for="basicsalarysec" class="form-label">Gross salary including HRA (yearly) :</label>
+                        <input type="number" min="0" inputmode="numeric" name="basicsalarysec" id="basicsalarysec" required><br>
+                        <label for="HRAAllowancesec" class="form-label">HRA exemption (old regime) :</label>
+                        <input type="number" min="0" inputmode="numeric" name="HRAAllowancesec" id="HRAAllowancesec"><br>
+                        <label for="80CDeduction" class="form-label">80C deduction (max 1,50,000) :</label>
+                        <input type="number" min="0" inputmode="numeric" name="80CDeduction" id="80CDeduction"><br>
+                        <label for="80CCDDeduction" class="form-label">80CCD(1B) NPS deduction (max 50,000) :</label>
+                        <input type="number" min="0" inputmode="numeric" name="80CCDDeduction" id="80CCDDeduction"><br>
+                        <label for="80CCD2Deduction" class="form-label">80CCD(2) employer NPS contribution :</label>
+                        <input type="number" min="0" inputmode="numeric" name="80CCD2Deduction" id="80CCD2Deduction"><br>
+                        <label for="80DDeduction" class="form-label">80D health insurance deduction :</label>
+                        <input type="number" min="0" inputmode="numeric" name="80DDeduction" id="80DDeduction"><br>
+                        <label for="80EEADeduction" class="form-label">80EEA deduction :</label>
+                        <input type="number" min="0" inputmode="numeric" name="80EEADeduction" id="80EEADeduction"><br>
+                        <label for="Homeloaninterest" class="form-label">Home loan interest, self-occupied (max 2,00,000) :</label>
+                        <input type="number" min="0" inputmode="numeric" name="Homeloaninterest" id="Homeloaninterest"><br>
                         <div>
-                            <!---    <label for="validationCustom01" class="form-label">You can declare HRA Amount of </label>
-                            <Input Type="text" name="MAXHRA" id="MAXHRA"><br>-->
-                            <button type="button" value="Submit" onclick="TAXCAL()">TAXPROJECTOR</button>
+                            <button type="submit">Calculate tax</button>
                         </div>
-                    </Form>
+                    </form>
+                    <div id="taxResult" class="mt-3" aria-live="polite" hidden></div>
                 </div>
             </div>
         </div>
@@ -665,7 +674,7 @@
     </nav>
 
     <div class="row">
-        <div class="col">
+        <div class="col-12 col-md">
             <ol><b>Head Office Address</b>
                 <ul>H.No 61-9/1-13, Kala Nagar 2nd Line</ul>
                 <ul>Near skew bridge</ul>
@@ -680,9 +689,9 @@
             <div>
             </div>
         </div>
-        <div class="col">
+        <div class="col-12 col-md">
         </div>
-        <div class="col">
+        <div class="col-12 col-md">
             <ol><b>Branch Office Address</b>
                 <ul></ul>
                 <ul>RZ, E7, Raghu Nagar Gali No: 6</ul>
