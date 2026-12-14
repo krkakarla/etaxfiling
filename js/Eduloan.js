@@ -16,7 +16,7 @@ function Eduloan() {
     var partnerCode = document.getElementById("partnerCode").value
     var partnerContactNumber = document.getElementById("partnerContactNumber").value
 
-    var whatsappur = "https://wa.me/919849811706?text="
+    var whatsappur = "https://wa.me/919182915405?text="
         + "Name Of Customer: " + name + "%0a"
         + "Mobile Number: " + mobile + "%0a"
         + "Email ID: " + EmailID + "%0a"
